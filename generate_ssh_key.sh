@@ -2,7 +2,7 @@
 set -e
 
 KEY_DIR="./ssh"
-KEY_NAME="terraform-key"
+KEY_NAME="builder-final-key"
 
 mkdir -p ${KEY_DIR}
 
