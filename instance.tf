@@ -38,7 +38,7 @@ resource "aws_instance" "builder" {
     inline = [
       "sudo apt-get update -y",
       "sudo apt-get install -y docker.io",
- 
+
       "sudo systemctl enable docker",
       "sudo systemctl start docker",
       "sudo systemctl is-active docker",
@@ -54,7 +54,7 @@ resource "aws_instance" "builder" {
       "sudo k3s kubectl get pods -n argocd",
     ]
   }
-ד
+
   connection {
     type        = "ssh"
     user        = "ubuntu"
@@ -64,7 +64,10 @@ resource "aws_instance" "builder" {
 }
 
 output "ssh_location" {
-  value = "./ssh/builder-final-key"
+  value       = "./ssh/builder-final-key"
+  description = "Path to the private SSH key on the local machine"
+  sensitive   = true
+
 }
 
 output "ip" {
