@@ -38,12 +38,14 @@ resource "aws_instance" "builder" {
     inline = [
       "sudo apt-get update -y",
       "sudo apt-get install -y docker.io",
-
+ 
       "sudo systemctl enable docker",
       "sudo systemctl start docker",
       "sudo systemctl is-active docker",
-      "sudo apt-get install -y docker-compose-v2",
+      "sudo usermod -aG docker ubuntu",
+      "sudo apt-get install  -y docker-compose-v2",
       "docker compose version",
+
       "curl -fSL https://get.k3s.io -o /tmp/install-k3s.sh",
       "sudo sh /tmp/install-k3s.sh",
       "sudo systemctl is-active k3s",
@@ -52,7 +54,7 @@ resource "aws_instance" "builder" {
       "sudo k3s kubectl get pods -n argocd",
     ]
   }
-
+ד
   connection {
     type        = "ssh"
     user        = "ubuntu"
